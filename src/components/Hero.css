@@ -1,0 +1,352 @@
+/* .hero {
+  min-height: 100vh;
+  max-height:110vh ;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNW92NTdldTRsZzNvM3NheWtzZHcwN3JqMWI4bDA2Y2l3eW56MmM1diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/doXBzUFJRxpaUbuaqz/200.webp");
+	background-size: cover;
+  opacity: 80%;
+  filter: blur(35%);
+  filter: brightness(40%);
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 100px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.highlight {
+  background: linear-gradient(45deg, #ffd89b 0%, #19547b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 80px;
+}
+
+/* Btn */
+/* 
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+/* Animated Hover Effect */
+/* .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn:hover {
+    background-color:black;
+    transform: translateY(-5px);
+    color: white;
+}
+
+.btn:hover::before {
+    width: 0;
+    height: 0;
+}
+
+/* Btn end */
+
+
+
+/* .hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat h3 {
+	color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat p {
+  opacity: 0.8;
+  font-size: 1.1rem;
+}  */
+
+/* @media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 100px;
+}
+  .hero-stats {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .stat h3 {
+		color: blue;
+    font-size: 2rem;
+  }
+}  */
+
+
+
+/* Dark theme background with gradient and subtle animation */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+  
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centers the inner hero-container */
+  overflow: hidden;
+  padding: 0 5%;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  filter: brightness(10%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* New Wrapper to split content and 3D */
+.hero-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+  gap: 40px;
+}
+
+/* Hero Content - Moved to Left */
+.hero-content {
+  flex: 1;
+  text-align: left; /* Changed from center to left */
+  max-width: 600px;
+}
+
+/* Spline Component Wrapper - Right Side */
+.hero-spline-wrapper {
+  flex: 1;
+  height: 90vh; /* Takes up most of the vertical space */
+  width: 100%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.hero h1 {
+  font-size: 3.5rem; /* Slightly larger for split layout */
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  color: #cccccc;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-start; /* Changed from center to left */
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  display: inline-block;
+}
+
+.primary-btn {
+  background: #667eea;
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background: #2e7d32; /* Changed "Green" to a nicer hex green */
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.secondary-btn:hover {
+  background: #fff;
+  color: #0d0d0d;
+  transform: translateY(-3px);
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.4s; }
+.delay-2 { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Removes the "Built with Spline" watermark */
+canvas + shadow-root div, 
+.hero-spline-wrapper a {
+    display: none !important;
+}
+
+/* Specific target for the logo container if the above is too broad */
+[logo-container] {
+    display: none !important;
+}
+
+.hero-spline-wrapper {
+  flex: 1;
+  height: 90vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible; /* This hides anything pushed outside the bounds */
+}
+
+/* Scale the spline scene slightly to push the watermark out of view */
+.hero-spline-wrapper spline-viewer,
+.hero-spline-wrapper canvas {
+  transform: scale(1.05); 
+  transform-origin: bottom right;
+}
+
+/* Responsive: Stack on Mobile */
+@media (max-width: 968px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding-top: 80px;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 100%;
+    order: 1; /* Text stays on top */
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-spline-wrapper {
+    height: 350px;
+    order: 2; /* Spline moves below text */
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+

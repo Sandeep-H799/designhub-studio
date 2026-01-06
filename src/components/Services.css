@@ -1,0 +1,165 @@
+.services {
+  background: #0c1925;
+  padding: 80px 0;
+}
+.container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title{
+  color: #ffffff;
+  font-size: 3rem;
+  display: flex;
+  align-self: center;
+}
+
+.subtitle{
+  color: white;
+  align-self: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 60px;
+  padding: 0 20px;
+}
+
+.service-card {
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+  --card-glow-color: 255, 255, 255; /* Fallback white */
+  
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+/* THE OUTER BORDER GLOW */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0px;
+  /* Uses the dynamic color at 40% brightness */
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(var(--card-glow-color), 0.4), 
+    transparent 40%
+  );
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* THE INNER SPOTLIGHT */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 1px; /* Offset to show the border glow underneath */
+  background: radial-gradient(
+    300px circle at var(--mouse-x) var(--mouse-y),
+    rgba(var(--card-glow-color), 0.1), /* Subtle 10% brightness */
+    transparent 40%
+  );
+  border-radius: inherit;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.service-card:hover::before,
+.service-card:hover::after {
+  opacity: 1;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  /* The border color also matches the glow color on hover */
+  border-color: rgba(var(--card-glow-color), 0.5);
+}
+
+.service-icon, 
+.service-title, 
+.service-description {
+  position: relative;
+  z-index: 5;
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #fcfdff;
+}
+
+.service-description {
+  color: #d1d1d1; /* Slightly lightened for better contrast */
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Base state */
+.service-card {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: transform, opacity;
+}
+
+/* Modern scroll animation (Chrome, Edge, Safari 17+) */
+@supports (animation-timeline: view()) {
+  .service-card {
+    animation: card-reveal linear forwards;
+    animation-timeline: view();
+    animation-range: entry 20% cover 35%;
+  }
+
+  @keyframes card-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* Staggered animation */
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+.service-card:nth-child(5) { animation-delay: 0.5s; }
+.service-card:nth-child(6) { animation-delay: 0.6s; }
+
+
+.service-card:hover {
+  transform: scale(1.08) translateY(-14px);
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+}
